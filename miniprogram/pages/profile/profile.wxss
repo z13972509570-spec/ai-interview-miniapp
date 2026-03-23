@@ -1,0 +1,166 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.user-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 32rpx;
+  color: #fff;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.3);
+}
+
+.user-detail {
+  margin-left: 32rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.level {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.stats-section {
+  margin: -40rpx 32rpx 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+  display: block;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.recommend-section {
+  margin: 0 32rpx 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.recommend-header {
+  margin-bottom: 16rpx;
+}
+
+.recommend-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.recommend-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.problem-title {
+  font-size: 32rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.difficulty {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.difficulty.easy {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.difficulty.medium {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.difficulty.hard {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.features-section {
+  margin: 0 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+.feature-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.feature-info {
+  flex: 1;
+}
+
+.feature-name {
+  font-size: 32rpx;
+  color: #333;
+  display: block;
+}
+
+.feature-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.feature-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}

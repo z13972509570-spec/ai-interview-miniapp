@@ -1,82 +1,101 @@
 """AI 服务 API"""
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Optional
-import os
+from typing import List, Optional
+import json
 
 router = APIRouter()
 
 
-class AIExplainRequest(BaseModel):
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
     problem_id: int
-    code: Optional[str] = None
-    user_question: Optional[str] = None
+    question: str
+    history: Optional[List[ChatMessage]] = []
 
 
-class AIExplainResponse(BaseModel):
-    explanation: str
-    suggestions: list
+class ChatResponse(BaseModel):
+    answer: str
+    success: bool = True
 
 
-@router.post("/explain", response_model=AIExplainResponse)
-async def explain_problem(request: AIExplainRequest):
-    """AI 解释题目思路"""
+@router.post("/chat", response_model=ChatResponse)
+async def ai_chat(request: ChatRequest):
+    """AI 对话接口"""
     # TODO: 调用 OpenAI API
-    openai_api_key = os.getenv("OPENAI_API_KEY")
+    # 示例回复
+    answer = generate_sample_response(request.question, request.problem_id)
     
-    if not openai_api_key:
-        return {
-            "explanation": "这是一个经典的算法题目。\n\n**思路分析：**\n1. 使用哈希表存储已遍历的元素\n2. 遍历数组，对于每个元素，检查 target - num 是否在哈希表中\n3. 如果存在，返回两个数的下标\n\n**时间复杂度：** O(n)\n**空间复杂度：** O(n)",
-            "suggestions": [
-                "考虑使用字典（哈希表）来存储已遍历的元素",
-                "注意边界条件的处理",
-                "可以尝试双指针方法作为对比"
-            ]
-        }
-    
-    # 实际调用 OpenAI
-    # from openai import OpenAI
-    # client = OpenAI(api_key=openai_api_key)
-    # response = client.chat.completions.create(...)
-    
+    return ChatResponse(answer=answer)
+
+
+@router.post("/explain/{problem_id}")
+async def explain_problem(problem_id: int):
+    """AI 讲解题目"""
+    # TODO: 生成题目讲解
     return {
-        "explanation": "AI 解释内容...",
-        "suggestions": []
+        "problem_id": problem_id,
+        "explanation": """
+## 题目分析
+
+这是一道经典的算法题，考察的核心知识点是...
+
+## 解题思路
+
+1. **暴力解法**：时间复杂度 O(n²)
+2. **优化解法**：使用哈希表，时间复杂度 O(n)
+
+## 代码实现
+
+```python
+def solution(nums, target):
+    # 使用哈希表存储
+    seen = {}
+    for i, num in enumerate(nums):
+        if target - num in seen:
+            return [seen[target - num], i]
+        seen[num] = i
+    return []
+```
+
+## 复杂度分析
+
+- 时间复杂度：O(n)
+- 空间复杂度：O(n)
+        """
     }
 
 
-@router.post("/review")
-async def review_code(code: str, language: str = "python"):
-    """AI 代码审查"""
-    # TODO: 调用 OpenAI API 进行代码审查
-    return {
-        "review": "代码整体良好，但有一些可以改进的地方：\n\n1. 可以添加类型注解\n2. 建议增加错误处理\n3. 时间复杂度可以进一步优化",
-        "issues": [
-            {"line": 1, "severity": "warning", "message": "缺少类型注解"},
-            {"line": 5, "severity": "info", "message": "可以考虑用列表推导式"}
-        ]
-    }
-
-
-@router.post("/hint")
-async def get_hint(problem_id: int, attempt: int = 1):
+@router.post("/hint/{problem_id}")
+async def get_hint(problem_id: int, level: int = 1):
     """获取提示"""
-    hints = [
-        "尝试使用哈希表来存储已访问的元素",
-        "注意题目要求返回的是下标，不是元素值",
-        "边界情况：数组中可能有重复元素"
-    ]
-    
-    if 0 < attempt <= len(hints):
-        return {"hint": hints[attempt - 1]}
-    
-    return {"hint": "没有更多提示了"}
-
-
-@router.post("/chat")
-async def chat_with_ai(message: str, context: Optional[str] = None):
-    """与 AI 对话"""
-    # TODO: 实现 RAG 或对话上下文
-    return {
-        "response": f"你刚才说的是：{message}\n\n作为 AI 面试助手，我可以帮你：\n1. 解释算法思路\n2. 审查代码\n3. 给出提示\n4. 推荐类似题目"
+    hints = {
+        1: ["提示1: 考虑使用哈希表", "提示2: 遍历数组时记录已访问元素"],
+        2: ["提示1: 使用滑动窗口", "提示2: 维护一个窗口，记录字符出现次数"]
     }
+    
+    problem_hints = hints.get(problem_id, ["暂无提示"])
+    return {
+        "problem_id": problem_id,
+        "hint": problem_hints[min(level - 1, len(problem_hints) - 1)]
+    }
+
+
+def generate_sample_response(question: str, problem_id: int) -> str:
+    """生成示例回复"""
+    responses = {
+        "思路": "这道题的核心思路是使用双指针技巧。首先...",
+        "技巧": "这道题的技巧在于使用哈希表来优化查找...",
+        "提示": "你可以尝试从以下几个方面思考：\n1. 是否需要遍历所有元素？\n2. 能否利用已计算的结果？",
+        "优化": "当前解法可以优化的地方：\n1. 减少不必要的遍历\n2. 使用更高效的数据结构"
+    }
+    
+    for keyword, response in responses.items():
+        if keyword in question:
+            return response
+    
+    return f"这是一个很好的问题！对于这道题（ID: {problem_id}），我建议你从以下几个方面思考：\n\n1. 理解题意\n2. 分析输入输出\n3. 考虑边界情况\n4. 选择合适的数据结构"

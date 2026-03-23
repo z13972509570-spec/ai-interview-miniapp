@@ -1,79 +1,91 @@
 """用户相关 API"""
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
-from typing import List, Optional
-from datetime import datetime
+from typing import Optional
 
 router = APIRouter()
 
 
-class UserProfile(BaseModel):
-    id: int
+class UserBase(BaseModel):
     nickname: str
     avatar_url: Optional[str] = None
-    total_solved: int = 0
-    streak: int = 0
-    rank: int = 0
 
 
-class Submission(BaseModel):
+class UserCreate(UserBase):
+    pass
+
+
+class UserResponse(UserBase):
     id: int
-    problem_id: int
-    code: str
-    language: str
-    status: str  # accepted, wrong, error
-    submitted_at: datetime
+    total_solved: int
+    streak: int
+
+    class Config:
+        from_attributes = True
 
 
-@router.get("/profile", response_model=UserProfile)
-async def get_profile(user_id: int = 1):
+class UserStats(BaseModel):
+    total_solved: int
+    correct_rate: float
+    rank: int
+    streak: int
+
+
+@router.get("/profile", response_model=UserResponse)
+async def get_user_profile():
     """获取用户资料"""
     # TODO: 从数据库查询
     return {
-        "id": user_id,
-        "nickname": "刷题达人",
-        "avatar_url": None,
-        "total_solved": 42,
-        "streak": 7,
-        "rank": 128
+        "id": 1,
+        "nickname": "刷题新手",
+        "avatar_url": "",
+        "total_solved": 128,
+        "streak": 7
     }
 
 
-@router.get("/submissions", response_model=List[Submission])
-async def get_submissions(user_id: int = 1, limit: int = 10):
-    """获取用户提交记录"""
-    # TODO: 从数据库查询
-    return [
-        {
-            "id": i,
-            "problem_id": i + 1,
-            "code": "...",
-            "language": "python",
-            "status": "accepted",
-            "submitted_at": datetime.now()
-        }
-        for i in range(limit)
-    ]
+@router.get("/stats", response_model=UserStats)
+async def get_user_stats():
+    """获取用户统计"""
+    # TODO: 从数据库计算
+    return {
+        "total_solved": 128,
+        "correct_rate": 78.5,
+        "rank": 1024,
+        "streak": 7
+    }
 
 
-@router.get("/rankings")
-async def get_rankings(limit: int = 10):
-    """获取排行榜"""
+@router.get("/problems")
+async def get_user_problems(status: Optional[str] = None):
+    """获取用户解题记录"""
     # TODO: 从数据库查询
     return {
-        "daily": [
-            {"rank": i, "nickname": f"用户{i}", "solved": 50 - i}
-            for i in range(1, limit + 1)
-        ],
-        "weekly": [
-            {"rank": i, "nickname": f"用户{i}", "solved": 200 - i * 5}
-            for i in range(1, limit + 1)
+        "total": 10,
+        "problems": [
+            {"problem_id": 1, "title": "两数之和", "status": "solved", "attempts": 1},
+            {"problem_id": 2, "title": "无重复字符的最长子串", "status": "attempted", "attempts": 3},
         ]
     }
 
 
-@router.post("/profile")
-async def update_profile(user_id: int, nickname: str):
-    """更新用户资料"""
-    # TODO: 保存到数据库
-    return {"success": True, "message": "资料更新成功"}
+@router.get("/mistakes")
+async def get_user_mistakes():
+    """获取用户错题本"""
+    return {
+        "total": 5,
+        "problems": [
+            {"problem_id": 3, "title": "三数之和", "error_count": 2},
+        ]
+    }
+
+
+@router.get("/favorites")
+async def get_user_favorites():
+    """获取用户收藏"""
+    return {
+        "total": 10,
+        "problems": [
+            {"problem_id": 1, "title": "两数之和"},
+        ]
+    }

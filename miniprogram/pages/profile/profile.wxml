@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 用户信息区 -->
+  <view class="user-section">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" bindtap="onLogin"/>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="level">{{userInfo.level}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 刷题统计 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalSolved}}</text>
+        <text class="stat-label">总刷题</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.correctRate}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">#{{stats.rank}}</text>
+        <text class="stat-label">排名</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.streak}}</text>
+        <text class="stat-label">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日推荐 -->
+  <view class="recommend-section" bindtap="goToDailyProblem">
+    <view class="recommend-header">
+      <text class="recommend-title">🔥 {{dailyRecommend.title}}</text>
+    </view>
+    <view class="recommend-content">
+      <text class="problem-title">{{dailyRecommend.problemTitle}}</text>
+      <text class="difficulty {{dailyRecommend.difficulty}}">{{dailyRecommend.difficulty === 'easy' ? '简单' : dailyRecommend.difficulty === 'medium' ? '中等' : '困难'}}</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="features-section">
+    <block wx:for="{{features}}" wx:key="index">
+      <view class="feature-item" data-index="{{index}}" bindtap="onFeatureTap">
+        <text class="feature-icon">{{item.icon}}</text>
+        <view class="feature-info">
+          <text class="feature-name">{{item.name}}</text>
+          <text class="feature-desc">{{item.desc}}</text>
+        </view>
+        <text class="feature-arrow">›</text>
+      </view>
+    </block>
+  </view>
+</view>

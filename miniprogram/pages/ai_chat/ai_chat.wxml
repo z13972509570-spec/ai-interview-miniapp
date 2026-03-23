@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 顶部题目信息 -->
+  <view class="header" wx:if="{{problemTitle}}">
+    <text class="header-title">{{problemTitle}}</text>
+  </view>
+
+  <!-- 对话区域 -->
+  <scroll-view class="chat-area" scroll-y="true" scroll-top="{{scrollTop}}">
+    <view class="message-list">
+      <block wx:for="{{messages}}" wx:key="index">
+        <!-- AI 消息 -->
+        <view class="message ai-message" wx:if="{{item.role === 'ai'}}">
+          <image class="avatar ai-avatar" src="/assets/icons/ai.png" mode="aspectFill"/>
+          <view class="message-content ai-content">
+            <text class="message-text">{{item.content}}</text>
+            <text class="message-time">{{item.time}}</text>
+          </view>
+        </view>
+
+        <!-- 用户消息 -->
+        <view class="message user-message" wx:else>
+          <view class="message-content user-content">
+            <text class="message-text">{{item.content}}</text>
+            <text class="message-time">{{item.time}}</text>
+          </view>
+          <image class="avatar" src="/assets/icons/user.png" mode="aspectFill"/>
+        </view>
+      </block>
+
+      <!-- 加载中 -->
+      <view class="message ai-message" wx:if="{{loading}}">
+        <image class="avatar ai-avatar" src="/assets/icons/ai.png" mode="aspectFill"/>
+        <view class="message-content ai-content loading-content">
+          <text class="loading-text">思考中...</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷问题 -->
+  <view class="quick-questions" wx:if="{{messages.length === 1}}">
+    <block wx:for="{{quickQuestions}}" wx:key="index">
+      <button class="quick-btn" data-question="{{item}}" bindtap="onQuickQuestion">{{item}}</button>
+    </block>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <input
+      class="input-field"
+      type="text"
+      placeholder="输入问题..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      bindconfirm="sendMessage"
+    />
+    <button class="send-btn" bindtap="sendMessage" disabled="{{loading || !inputValue}}">
+      <text class="send-icon">➤</text>
+    </button>
+  </view>
+</view>

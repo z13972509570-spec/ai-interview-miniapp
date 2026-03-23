@@ -1,0 +1,150 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  padding: 24rpx 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.chat-area {
+  flex: 1;
+  padding: 32rpx;
+}
+
+.message-list {
+  padding-bottom: 32rpx;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 32rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ai-avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin: 0 16rpx;
+}
+
+.ai-content {
+  background: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.user-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.message-text {
+  font-size: 28rpx;
+  line-height: 44rpx;
+  display: block;
+  white-space: pre-wrap;
+}
+
+.message-time {
+  font-size: 20rpx;
+  color: #999;
+  display: block;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.user-message {
+  flex-direction: row-reverse;
+}
+
+.user-message .message-time {
+  color: rgba(255,255,255,0.7);
+}
+
+.loading-content {
+  background: #fff;
+}
+
+.loading-text {
+  color: #667eea;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.quick-questions {
+  padding: 16rpx 32rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+.quick-btn {
+  padding: 12rpx 24rpx;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #667eea;
+  border: 1rpx solid #667eea;
+}
+
+.input-area {
+  display: flex;
+  padding: 16rpx 32rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  align-items: center;
+}
+
+.input-field {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  margin-left: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-btn[disabled] {
+  background: #ccc;
+}
+
+.send-icon {
+  color: #fff;
+  font-size: 36rpx;
+}

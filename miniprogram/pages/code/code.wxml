@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 顶部题目信息 -->
+  <view class="header">
+    <view class="header-top">
+      <text class="question-number">#{{question.number}}</text>
+      <view class="difficulty-tag difficulty-{{question.difficulty}}">
+        {{question.difficulty === 'easy' ? '简单' : question.difficulty === 'medium' ? '中等' : '困难'}}
+      </view>
+    </view>
+    <view class="question-title">{{question.title}}</view>
+  </view>
+
+  <!-- 题目描述 -->
+  <view class="description-section">
+    <view class="section-header" bindtap="toggleDescription">
+      <text class="section-title">题目描述</text>
+      <text class="toggle-icon">{{showDescription ? '▼' : '▶'}}</text>
+    </view>
+    <view class="description-content" wx:if="{{showDescription}}">
+      <text class="description-text">{{question.description}}</text>
+      
+      <!-- 示例 -->
+      <view class="example-list">
+        <view class="example-item" wx:for="{{question.examples}}" wx:key="index">
+          <view class="example-title">示例 {{index + 1}}</view>
+          <view class="example-content">
+            <view class="example-line">
+              <text class="label">输入：</text>
+              <text class="value">{{item.input}}</text>
+            </view>
+            <view class="example-line">
+              <text class="label">输出：</text>
+              <text class="value">{{item.output}}</text>
+            </view>
+            <view class="example-line" wx:if="{{item.explanation}}">
+              <text class="label">解释：</text>
+              <text class="value">{{item.explanation}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 代码编辑器 -->
+  <view class="editor-section">
+    <view class="editor-header">
+      <text class="section-title">代码</text>
+      <view class="language-switch">
+        <view 
+          class="lang-btn {{language === 'python' ? 'active' : ''}}" 
+          data-lang="python"
+          bindtap="switchLanguage"
+        >Python</view>
+        <view 
+          class="lang-btn {{language === 'javascript' ? 'active' : ''}}" 
+          data-lang="javascript"
+          bindtap="switchLanguage"
+        >JavaScript</view>
+      </view>
+    </view>
+    <textarea 
+      class="code-editor"
+      placeholder="在此输入代码..."
+      value="{{code}}"
+      bindinput="onCodeInput"
+      maxlength="10000"
+    ></textarea>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-header">运行结果</view>
+    <view class="result-content result-{{resultType}}">
+      <text>{{result}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="ai-helper" bindtap="goToAiChat">
+      <image class="ai-icon" src="/assets/icons/ai.png" mode="aspectFit"></image>
+      <text>AI助手</text>
+    </view>
+    <view class="action-buttons">
+      <button 
+        class="btn-run" 
+        bindtap="runCode"
+        loading="{{isRunning}}"
+        disabled="{{isRunning || isSubmitting}}"
+      >{{isRunning ? '运行中...' : '运行代码'}}</button>
+      <button 
+        class="btn-submit" 
+        bindtap="submitCode"
+        loading="{{isSubmitting}}"
+        disabled="{{isRunning || isSubmitting}}"
+      >{{isSubmitting ? '提交中...' : '提交'}}</button>
+    </view>
+  </view>
+</view>
