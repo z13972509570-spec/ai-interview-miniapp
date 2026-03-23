@@ -1,0 +1,49 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-title">AI 面试助手</view>
+    <view class="header-subtitle">每日刷题，轻松过关</view>
+  </view>
+
+  <!-- Stats -->
+  <view class="stats-row">
+    <view class="stat-card">
+      <view class="stat-value">{{todayCount}}</view>
+      <view class="stat-label">今日刷题</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-value">{{totalCount}}</view>
+      <view class="stat-label">累计刷题</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-value">{{streak}}天</view>
+      <view class="stat-label">连续打卡</view>
+    </view>
+  </view>
+
+  <!-- Daily Question -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">📅 每日一题</text>
+    </view>
+    <view class="card-content">
+      <text class="problem-title">两数之和</text>
+      <text class="problem-difficulty difficulty-easy">简单</text>
+    </view>
+    <button class="btn" bindtap="goToQuestions">开始刷题</button>
+  </view>
+
+  <!-- Recent Problems -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">📚 最近练习</text>
+    </view>
+    <view wx:for="{{recentProblems}}" wx:key="id" class="problem-item">
+      <text class="problem-name">{{item.title}}</text>
+      <text class="problem-status {{item.solved ? 'solved' : 'unsolved'}}">
+        {{item.solved ? '已解决' : '未解决'}}
+      </text>
+    </view>
+  </view>
+</view>

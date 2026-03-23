@@ -1,0 +1,100 @@
+/* pages/index/index.wxss */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: white;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin: 0 10rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-content {
+  margin-bottom: 20rpx;
+}
+
+.problem-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.problem-difficulty {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.difficulty-easy {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.difficulty-medium {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.difficulty-hard {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.problem-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.problem-item:last-child {
+  border-bottom: none;
+}
+
+.problem-name {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.problem-status {
+  font-size: 24rpx;
+}
+
+.problem-status.solved {
+  color: #4caf50;
+}
+
+.problem-status.unsolved {
+  color: #999;
+}
